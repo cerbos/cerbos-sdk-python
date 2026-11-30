@@ -27,4 +27,4 @@ jobs:
           persist-credentials: false
 
       - name: Run zizmor
-        uses: cerbos/actions/lint-actions@4155ab4469b7f665dcec04a90af9e40a2234ba42 # main
+        uses: cerbos/actions/lint-actions@c44e96f2fc96e490b4727d68dcb773ac64d3ee41 # main

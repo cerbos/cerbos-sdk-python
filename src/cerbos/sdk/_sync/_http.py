@@ -33,7 +33,10 @@ class RetryClient(httpx.Client):
     # We'll need to adapt this if we want more specificity in the future.
 
     def post(self, *args, **kwargs):
-        return self._post_fn(*args, **kwargs)
+        try:
+            return self._post_fn(*args, **kwargs)
+        except httpx.HTTPError as exc:
+            raise CerbosRequestException(APIError(code=-1, message=str(exc))) from exc
 
     def __getattr__(self, attr):
         return getattr(self._client, attr)

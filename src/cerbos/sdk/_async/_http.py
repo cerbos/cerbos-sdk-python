@@ -33,8 +33,11 @@ class AsyncRetryClient(httpx.AsyncClient):
     # By coincidence, we only want to allow retries on both of the `post` use cases on the http client, and
     # not any other methods. Therefore, we can conveniently globally wrap the `post` method.
     # We'll need to adapt this if we want more specificity in the future.
-    def post(self, *args, **kwargs):
-        return self._post_fn(*args, **kwargs)
+    async def post(self, *args, **kwargs):
+        try:
+            return await self._post_fn(*args, **kwargs)
+        except httpx.HTTPError as exc:
+            raise CerbosRequestException(APIError(code=-1, message=str(exc))) from exc
 
     def __getattr__(self, attr):
         return getattr(self._client, attr)

@@ -36,7 +36,7 @@ jobs:
         run: ./pw lint
 
       - name: Check repo status
-        uses: cerbos/actions/check-repo-status@4155ab4469b7f665dcec04a90af9e40a2234ba42 # main
+        uses: cerbos/actions/check-repo-status@a26c3ce73160028a34d748be84aca02d358b702c # main
 
       - name: Test
         env:
